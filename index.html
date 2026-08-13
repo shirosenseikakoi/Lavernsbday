@@ -1,0 +1,4027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Adventure For You ♡</title>
+
+<style>
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+body {
+    background: #180f19;
+    color: white;
+}
+
+
+/* =========================================================
+   START SCREEN
+========================================================= */
+
+#startScreen {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            #ffd9ed 0%,
+            #f6a9cd 35%,
+            #c76b9c 70%,
+            #5a3156 100%
+        );
+}
+
+.start-content {
+    animation: float 3s ease-in-out infinite;
+}
+
+.small-title {
+
+    font-size: 18px;
+    letter-spacing: 4px;
+
+    color: #fff8fc;
+
+    margin-bottom: 12px;
+}
+
+.game-title {
+
+    font-size: clamp(36px, 7vw, 76px);
+
+    color: white;
+
+    text-shadow:
+        4px 4px 0 #a94e7f,
+        0 0 25px rgba(255,255,255,.5);
+
+    margin: 0 20px 15px;
+}
+
+.subtitle {
+
+    font-size: 18px;
+
+    color: #fff5fa;
+
+    margin-bottom: 40px;
+}
+
+#startButton {
+
+    border: 0;
+
+    padding: 15px 45px;
+
+    border-radius: 30px;
+
+    background: white;
+
+    color: #c04d87;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 0 #a94e7f,
+        0 12px 30px rgba(0,0,0,.25);
+
+    transition: .15s;
+}
+
+#startButton:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 0 #a94e7f,
+        0 15px 35px rgba(0,0,0,.25);
+}
+
+#startButton:active {
+
+    transform: translateY(5px);
+
+    box-shadow:
+        0 2px 0 #a94e7f;
+}
+
+
+/* =========================================================
+   GAME
+========================================================= */
+
+#game {
+
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: #86c978;
+}
+#world {
+
+    position: absolute;
+
+    width: 1700px;
+    height: 1200px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    overflow: hidden;
+
+    background:
+        url("assets/garden-bg.png")
+        center center /
+        cover
+        no-repeat;
+
+    image-rendering: pixelated;
+}
+
+
+
+/* =========================================================
+   FLOWERS
+========================================================= */
+
+.flower {
+
+    position: absolute;
+
+    z-index: 3;
+
+    font-size: 22px;
+
+    animation:
+        flowerFloat 2.5s ease-in-out infinite;
+}
+
+.collectible {
+
+    cursor: pointer;
+
+    animation:
+        flowerFloat 2.5s ease-in-out infinite,
+        flowerGlow 1.5s ease-in-out infinite;
+}
+
+.f1 {
+    left: 400px;
+    top: 400px;
+}
+
+.f2 {
+    left: 530px;
+    top: 600px;
+    animation-delay: .5s;
+}
+
+.f3 {
+    left: 1030px;
+    top: 330px;
+    animation-delay: 1s;
+}
+
+.f4 {
+    left: 1250px;
+    top: 570px;
+    animation-delay: .3s;
+}
+
+.f5 {
+    left: 350px;
+    top: 820px;
+    animation-delay: .8s;
+}
+
+@keyframes flowerGlow {
+
+    0%,100% {
+        filter:
+            drop-shadow(
+                0 0 2px
+                rgba(255,255,255,.3)
+            );
+    }
+
+    50% {
+        filter:
+            drop-shadow(
+                0 0 10px
+                #fff0fa
+            );
+    }
+}
+
+@keyframes flowerFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+
+/* =========================================================
+   HOUSE
+========================================================= */
+
+/* =========================================================
+   HOUSE IMAGE
+========================================================= */
+
+.house {
+
+    position: absolute;
+
+    width: 320px;
+    height: 260px;
+
+    right: 300px;
+    top: 70px;
+
+    z-index: 2;
+
+    overflow: visible;
+}
+
+
+.house img {
+
+    width: 150%;
+    height: 150%;
+
+    object-fit: contain;
+
+    display: block;
+
+    image-rendering: pixelated;
+
+    filter:
+        drop-shadow(
+            0 8px 6px
+            rgba(0,0,0,.18)
+        );
+}
+
+
+
+/* =========================================================
+   PLAYER
+========================================================= */
+
+#player {
+
+    position: absolute;
+
+    width: 72px;
+    height: 72px;
+
+    z-index: 20;
+
+    overflow: hidden;
+
+    image-rendering: pixelated;
+}
+
+#player img {
+
+    position: absolute;
+
+    width: 288px;
+    height: 288px;
+
+    max-width: none;
+
+    image-rendering: pixelated;
+}
+
+
+/* =========================================================
+   NPC
+========================================================= */
+
+#npc {
+
+    position: absolute;
+
+    width: 110px;
+    height: 140px;
+
+    z-index: 19;
+
+    overflow: hidden;
+}
+
+#npc img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+    display: block;
+}
+
+/* =========================================================
+   INTERACTION
+========================================================= */
+
+#interaction,
+#houseInteraction {
+
+    position: absolute;
+
+    z-index: 50;
+
+    display: none;
+
+    padding: 7px 13px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.95);
+
+    color: #a34f78;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.2);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   GAME UI
+========================================================= */
+
+#controls {
+
+    position: fixed;
+
+    top: 18px;
+    left: 18px;
+
+    z-index: 80;
+
+    padding: 10px 15px;
+
+    background:
+        rgba(80,40,65,.75);
+
+    border:
+        2px solid
+        rgba(255,255,255,.4);
+
+    border-radius: 15px;
+
+    font-size: 13px;
+}
+
+#nameTag {
+
+    position: fixed;
+
+    top: 18px;
+    right: 18px;
+
+    z-index: 80;
+
+    padding: 10px 17px;
+
+    background: white;
+
+    color: #b14e7e;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,.15);
+}
+
+#flowerCounter {
+
+    position: fixed;
+
+    top: 70px;
+    right: 18px;
+
+    z-index: 80;
+
+    padding: 10px 17px;
+
+    background: rgba(255,255,255,.95);
+
+    color: #b14e7e;
+
+    border: 3px solid #f2a4c7;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,.15);
+
+    display: none;
+}
+
+
+/* =========================================================
+   DIALOGUE
+========================================================= */
+
+#dialogue {
+
+    position: fixed;
+
+    display: none;
+
+    left: 50%;
+    bottom: 35px;
+
+    transform: translateX(-50%);
+
+    width:
+        min(
+            900px,
+            calc(100% - 40px)
+        );
+
+    z-index: 90;
+
+    background:
+        rgba(255,244,249,.97);
+
+    color: #553744;
+
+    border:
+        5px solid #e78db2;
+
+    border-radius: 20px;
+
+    padding: 25px 30px 30px;
+
+    box-shadow:
+        0 8px 0 #b85f88,
+        0 15px 35px rgba(0,0,0,.3);
+}
+
+#speaker {
+
+    color: #c44f87;
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+    margin-bottom: 10px;
+}
+
+#dialogueText {
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+    min-height: 58px;
+}
+
+#continue {
+
+    text-align: right;
+
+    color: #c44f87;
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   MEMORY
+========================================================= */
+
+#memory {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 120;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(35,15,30,.82);
+
+    backdrop-filter: blur(5px);
+}
+
+.memory-card {
+
+    width:
+        min(
+            700px,
+            calc(100% - 40px)
+        );
+
+    background: #fff7fa;
+
+    color: #543845;
+
+    border:
+        6px solid #e58db1;
+
+    border-radius: 25px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,.4);
+
+    animation:
+        cardIn .5s ease;
+}
+
+.memory-icon {
+
+    font-size: 60px;
+
+    margin-bottom: 10px;
+}
+
+.memory-card h2 {
+
+    color: #c04e85;
+
+    margin:
+        5px 0 15px;
+}
+
+.memory-card p {
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+#closeMemory {
+
+    margin-top: 20px;
+
+    border: none;
+
+    padding: 12px 30px;
+
+    border-radius: 25px;
+
+    background: #df79a7;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   BLACK TRANSITION
+========================================================= */
+
+#transitionScreen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    background: black;
+
+    display: none;
+
+    opacity: 0;
+
+    transition:
+        opacity 1.2s ease;
+}
+
+
+/* =========================================================
+   BIRTHDAY SCENE
+========================================================= */
+
+#birthdayScene {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 4000;
+
+    display: none;
+
+    overflow: hidden;
+
+    background:
+        #241321
+        url("assets/birthday-bg.png")
+        center center /
+        cover no-repeat;
+}
+
+
+/* Dark pink overlay */
+
+#birthdayScene::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(30,10,25,.12),
+            rgba(30,10,25,.18)
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   BIRTHDAY TITLE
+========================================================= */
+
+#birthdayTitle {
+
+    position: absolute;
+
+    top: 35px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 20;
+
+    color: white;
+
+    font-size:
+        clamp(
+            30px,
+            6vw,
+            70px
+        );
+
+    text-align: center;
+
+    text-shadow:
+        3px 3px 0 #a94e7f,
+        0 0 25px rgba(255,255,255,.8);
+
+    animation:
+        birthdayTitleFloat
+        3s ease-in-out infinite;
+}
+
+@keyframes birthdayTitleFloat {
+
+    0%,100% {
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            translateY(-8px);
+    }
+}
+
+
+/* =========================================================
+   BALLOONS
+========================================================= */
+
+.balloon {
+
+    position: absolute;
+
+    bottom: -180px;
+
+    z-index: 5;
+
+    width: 65px;
+    height: 80px;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    animation:
+        balloonRise
+        linear
+        infinite;
+}
+
+.balloon::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 130px;
+
+    background:
+        rgba(255,255,255,.7);
+
+    left: 50%;
+
+    top: 78px;
+}
+
+.balloon::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    border-left:
+        7px solid transparent;
+
+    border-right:
+        7px solid transparent;
+
+    border-top:
+        10px solid currentColor;
+}
+
+.balloon.pink {
+
+    background: #f58fbd;
+
+    color: #f58fbd;
+
+    left: 8%;
+
+    animation-duration: 11s;
+}
+
+.balloon.purple {
+
+    background: #b995e8;
+
+    color: #b995e8;
+
+    left: 22%;
+
+    animation-duration: 14s;
+
+    animation-delay: 2s;
+}
+
+.balloon.yellow {
+
+    background: #ffd86e;
+
+    color: #ffd86e;
+
+    right: 20%;
+
+    animation-duration: 13s;
+
+    animation-delay: 1s;
+}
+
+.balloon.blue {
+
+    background: #83d5ef;
+
+    color: #83d5ef;
+
+    right: 7%;
+
+    animation-duration: 15s;
+
+    animation-delay: 3s;
+}
+
+@keyframes balloonRise {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(-5deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+
+        transform:
+            translateY(-60vh)
+            rotate(6deg);
+    }
+
+    100% {
+
+        transform:
+            translateY(-120vh)
+            rotate(-5deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+#confettiContainer {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.confetti {
+
+    position: absolute;
+
+    top: -30px;
+
+    width: 10px;
+    height: 18px;
+
+    opacity: .9;
+
+    animation:
+        confettiFall
+        linear
+        infinite;
+}
+
+@keyframes confettiFall {
+
+    0% {
+
+        transform:
+            translateY(-30px)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: .8;
+    }
+}
+
+
+/* =========================================================
+   CHARACTERS
+========================================================= */
+
+#birthdayCharacters {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 15;
+
+    pointer-events: none;
+}
+
+
+.birthdayCharacter {
+
+    position: relative;
+
+    width: 250px;
+
+    height: 360px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    animation:
+        characterFloat
+        3s ease-in-out infinite;
+}
+
+.birthdayCharacter img {
+
+    max-width: 100%;
+
+    max-height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 8px 10px
+            rgba(0,0,0,.3)
+        );
+}
+
+/* =========================
+   BIRTHDAY CHARACTERS
+   HALF-BODY CLOSE UP
+========================= */
+/* =========================================================
+   BIRTHDAY CHARACTERS
+   BIRTHDAY GIRL = LEFT
+   MEI / YOU = RIGHT
+========================================================= */
+
+#herCharacter {
+    position: absolute;
+
+    /* Birthday Girl — LEFT */
+    left: -40px;
+    bottom: -120px;
+
+    width: 520px;
+    height: 520px;
+
+    z-index: 20;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    image-rendering: pixelated;
+}
+
+#herCharacter img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    image-rendering: pixelated;
+
+    filter:
+        drop-shadow(
+            0 8px 10px
+            rgba(0,0,0,.3)
+        );
+}
+
+
+#meiCharacter {
+    position: absolute;
+
+    /* You / Mei — RIGHT */
+    right: -40px;
+    bottom: -120px;
+
+    width: 520px;
+    height: 520px;
+
+    z-index: 20;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    image-rendering: pixelated;
+}
+
+#meiCharacter img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    image-rendering: pixelated;
+
+    filter:
+        drop-shadow(
+            0 8px 10px
+            rgba(0,0,0,.3)
+        );
+}
+
+
+
+@keyframes characterFloat {
+
+    0%,100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px);
+    }
+}
+
+
+/* =========================================================
+   GIFT
+========================================================= */
+
+#gift {
+
+    position: absolute;
+
+    z-index: 30;
+
+    bottom: 165px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 70px;
+
+    display: none;
+
+    animation:
+        giftBounce
+        1s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+
+    0%,100% {
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            translateY(-12px);
+    }
+}
+
+
+/* =========================================================
+   BIRTHDAY DIALOGUE
+========================================================= */
+
+#birthdayDialogue {
+
+    position: absolute;
+
+    z-index: 100;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        min(
+            900px,
+            calc(100% - 40px)
+        );
+
+    background:
+        rgba(255,247,251,.97);
+
+    color: #553744;
+
+    border:
+        5px solid #e78db2;
+
+    border-radius: 22px;
+
+    padding:
+        20px 25px;
+
+    box-shadow:
+        0 8px 0 #b85f88,
+        0 15px 35px rgba(0,0,0,.35);
+
+    display: none;
+}
+
+#birthdaySpeaker {
+
+    color: #c44f87;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+#birthdayText {
+
+    font-size: 18px;
+
+    line-height: 1.5;
+
+    min-height: 55px;
+}
+
+#birthdayContinue {
+
+    text-align: right;
+
+    font-size: 12px;
+
+    color: #c44f87;
+
+    font-weight: bold;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   LETTER
+========================================================= */
+
+#letterOverlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 6000;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(25,10,20,.72);
+
+    backdrop-filter:
+        blur(7px);
+}
+
+.letter {
+
+    position: relative;
+
+    width:
+        min(
+            650px,
+            calc(100% - 35px)
+        );
+
+    max-height:
+        85vh;
+
+    overflow-y: auto;
+
+    padding: 45px;
+
+    background:
+        #fff9ef;
+
+    color: #5b4048;
+
+    border:
+        4px solid #e4b889;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.5);
+
+    transform:
+        rotate(-1deg);
+
+    animation:
+        letterOpen
+        .7s ease;
+}
+
+.letter::before {
+
+    content: "♡";
+
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    font-size: 28px;
+
+    color: #df79a7;
+}
+
+.letter h2 {
+
+    text-align: center;
+
+    color: #c04e85;
+
+    margin-top: 0;
+
+    font-size: 30px;
+}
+
+.letter p {
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+.letter-signature {
+
+    margin-top: 30px;
+
+    text-align: right;
+
+    font-size: 19px;
+
+    color: #c04e85;
+
+    font-weight: bold;
+}
+
+#closeLetter {
+
+    display: block;
+
+    margin:
+        25px auto 0;
+
+    border: none;
+
+    padding:
+        12px 28px;
+
+    border-radius: 25px;
+
+    background:
+        #df79a7;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+@keyframes letterOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.7)
+            rotate(-5deg);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            rotate(-1deg);
+    }
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes float {
+
+    0%,100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+}
+
+@keyframes cardIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.85)
+            translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    #controls {
+        font-size: 10px;
+    }
+
+    #dialogueText,
+    #birthdayText {
+        font-size: 15px;
+    }
+
+    #birthdayCharacters {
+        gap: 10px;
+        height: 300px;
+    }
+
+    .birthdayCharacter {
+        width: 170px;
+        height: 280px;
+    }
+
+    .letter {
+        padding: 30px 25px;
+    }
+}
+/* =========================================================
+   GARDEN AMBIENCE
+========================================================= */
+
+/* Soft moving light across the grass */
+
+#world::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -50%;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(255,255,255,.12),
+            transparent 12%
+        ),
+        radial-gradient(
+            circle at 70% 60%,
+            rgba(255,255,255,.10),
+            transparent 15%
+        );
+
+    animation:
+        gardenLight 12s ease-in-out infinite alternate;
+}
+
+
+@keyframes gardenLight {
+
+    0% {
+        transform: translate(-5%, -3%);
+        opacity: .5;
+    }
+
+    50% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate(5%, 3%);
+        opacity: .6;
+    }
+}
+
+
+/* =========================================================
+   TREE SWAY
+========================================================= */
+
+.tree {
+
+    transform-origin: bottom center;
+
+    animation:
+        treeSway 4s ease-in-out infinite;
+}
+
+.t2 {
+    animation-delay: .8s;
+}
+
+.t3 {
+    animation-delay: 1.5s;
+}
+
+.t4 {
+    animation-delay: 2.2s;
+}
+
+.t5 {
+    animation-delay: .5s;
+}
+
+.t6 {
+    animation-delay: 1.8s;
+}
+
+.t7 {
+    animation-delay: 2.8s;
+}
+
+
+@keyframes treeSway {
+
+    0%,100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(1.5deg);
+    }
+}
+
+
+/* =========================================================
+   POND WATER
+========================================================= */
+
+.pond {
+
+    animation:
+        pondGlow 4s ease-in-out infinite;
+}
+
+
+.pond::after {
+
+    animation:
+        waterMove 4s ease-in-out infinite;
+
+    white-space: nowrap;
+}
+
+
+@keyframes pondGlow {
+
+    0%,100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.08);
+    }
+}
+
+
+@keyframes waterMove {
+
+    0%,100% {
+        transform: translateX(0);
+        opacity: .45;
+    }
+
+    50% {
+        transform: translateX(12px);
+        opacity: .8;
+    }
+}
+
+
+/* =========================================================
+   FLOWERS
+========================================================= */
+
+.flower {
+
+    transform-origin: bottom center;
+}
+
+
+/* =========================================================
+   FLOATING PETALS
+========================================================= */
+
+.petal {
+
+    position: absolute;
+
+    z-index: 8;
+
+    width: 8px;
+    height: 12px;
+
+    background: #ffd5e7;
+
+    border-radius:
+        100% 0 100% 0;
+
+    pointer-events: none;
+
+    opacity: .75;
+
+    animation:
+        petalFloat
+        linear
+        infinite;
+}
+
+
+@keyframes petalFloat {
+
+    0% {
+
+        transform:
+            translate3d(0, -30px, 0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .8;
+    }
+
+    50% {
+
+        transform:
+            translate3d(
+                80px,
+                450px,
+                0
+            )
+            rotate(180deg);
+    }
+
+    100% {
+
+        transform:
+            translate3d(
+                -40px,
+                1050px,
+                0
+            )
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   SMALL SPARKLES
+========================================================= */
+
+.sparkle {
+
+    position: absolute;
+
+    z-index: 7;
+
+    color: white;
+
+    font-size: 12px;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    animation:
+        sparkleFloat
+        3s ease-in-out infinite;
+}
+
+/* =========================================================
+   EXTRA GARDEN DECORATIONS
+========================================================= */
+
+/* -------------------------
+   GRASS PATCHES
+------------------------- */
+
+.grass {
+
+    position: absolute;
+
+    z-index: 3;
+
+    width: 45px;
+    height: 25px;
+
+    color: #3f9148;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    opacity: .9;
+
+    animation:
+        grassSway 3s ease-in-out infinite;
+}
+
+.g1 { left: 180px; top: 390px; }
+.g2 { left: 720px; top: 300px; animation-delay: .5s; }
+.g3 { left: 1180px; top: 350px; animation-delay: 1s; }
+.g4 { left: 1450px; top: 430px; animation-delay: 1.5s; }
+.g5 { left: 420px; top: 700px; animation-delay: .8s; }
+.g6 { left: 900px; top: 680px; animation-delay: 1.2s; }
+.g7 { left: 1300px; top: 760px; animation-delay: .3s; }
+.g8 { left: 100px; top: 850px; animation-delay: 1.8s; }
+
+@keyframes grassSway {
+
+    0%,100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+
+/* -------------------------
+   ROCKS
+------------------------- */
+
+.rock {
+
+    position: absolute;
+
+    z-index: 3;
+
+    width: 35px;
+    height: 22px;
+
+    background: #9c9b91;
+
+    border: 4px solid #77766f;
+
+    border-radius:
+        55% 45% 50% 50%;
+
+    box-shadow:
+        inset 5px 3px 0 rgba(255,255,255,.18);
+}
+
+.r1 { left: 380px; top: 260px; }
+.r2 { left: 680px; top: 720px; }
+.r3 { left: 1120px; top: 250px; }
+.r4 { left: 1450px; top: 820px; }
+.r5 { left: 170px; top: 620px; }
+
+
+/* -------------------------
+   LITTLE FLOWER PATCHES
+------------------------- */
+
+.flowerPatch {
+
+    position: absolute;
+
+    z-index: 3;
+
+    font-size: 18px;
+
+    letter-spacing: 2px;
+
+    animation:
+        patchFloat 3s ease-in-out infinite;
+}
+
+.fp1 { left: 240px; top: 430px; }
+.fp2 { left: 690px; top: 150px; }
+.fp3 { left: 1080px; top: 650px; }
+.fp4 { left: 1420px; top: 550px; }
+
+@keyframes patchFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+
+
+
+/* -------------------------
+   LITTLE FIREFLY-LIKE LIGHTS
+------------------------- */
+
+.firefly {
+
+    position: absolute;
+
+    z-index: 8;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #fff6a8;
+
+    box-shadow:
+        0 0 8px #fff6a8,
+        0 0 15px #fff6a8;
+
+    animation:
+        fireflyGlow
+        2.5s ease-in-out infinite;
+}
+
+.ff1 { left: 30%; top: 45%; }
+.ff2 { left: 48%; top: 30%; animation-delay: .8s; }
+.ff3 { left: 68%; top: 55%; animation-delay: 1.4s; }
+.ff4 { left: 85%; top: 35%; animation-delay: 2s; }
+.ff5 { left: 20%; top: 70%; animation-delay: .4s; }
+
+@keyframes fireflyGlow {
+
+    0%,100% {
+        opacity: .2;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-8px);
+    }
+}
+
+
+
+@keyframes sparkleFloat {
+
+    0%,100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(5px)
+            scale(.6);
+    }
+
+    50% {
+
+        opacity: .8;
+
+        transform:
+            translateY(-8px)
+            scale(1);
+    }
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ========================================================
+     START SCREEN
+========================================================= -->
+
+<div id="startScreen">
+
+    <div class="start-content">
+
+        <div class="small-title">
+            A LITTLE ADVENTURE AWAITS...
+        </div>
+
+        <h1 class="game-title">
+            For You ♡
+        </h1>
+
+        <div class="subtitle">
+            A tiny world made especially for your birthday 🌸
+        </div>
+
+        <button id="startButton">
+            START ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================
+     GAME
+========================================================= -->
+
+<div id="game">
+
+
+    <div id="controls">
+        🎮 WASD / Arrow Keys &nbsp; • &nbsp; E to interact
+    </div>
+
+
+    <div id="nameTag">
+        🌸 Your Little Adventure
+    </div>
+
+
+    <div id="flowerCounter">
+        🌷 Flowers: 0 / 3
+    </div>
+
+
+    <div id="world">
+
+        <div class="butterfly bfly1">
+    <div class="wing wing-left"></div>
+    <div class="body"></div>
+    <div class="wing wing-right"></div>
+</div>
+
+<div class="butterfly bfly2">
+    <div class="wing wing-left"></div>
+    <div class="body"></div>
+    <div class="wing wing-right"></div>
+</div>
+
+
+        <div class="petal" style="left:15%; animation-duration:12s;"></div>
+<div class="petal" style="left:35%; animation-duration:16s; animation-delay:3s;"></div>
+<div class="petal" style="left:55%; animation-duration:14s; animation-delay:6s;"></div>
+<div class="petal" style="left:75%; animation-duration:18s; animation-delay:2s;"></div>
+<div class="petal" style="left:90%; animation-duration:13s; animation-delay:8s;"></div>
+
+<div class="sparkle" style="left:30%; top:30%; animation-delay:1s;">✦</div>
+<div class="sparkle" style="left:45%; top:70%; animation-delay:2s;">✦</div>
+<div class="sparkle" style="left:65%; top:25%; animation-delay:.5s;">✦</div>
+<div class="sparkle" style="left:82%; top:60%; animation-delay:1.5s;">✦</div>
+
+<!-- =================================================
+     EXTRA GARDEN DECOR
+================================================= -->
+
+<!-- GRASS -->
+
+<div class="grass g1">🌿</div>
+<div class="grass g2">🌿</div>
+<div class="grass g3">🌿</div>
+<div class="grass g4">🌿</div>
+<div class="grass g5">🌿</div>
+<div class="grass g6">🌿</div>
+<div class="grass g7">🌿</div>
+<div class="grass g8">🌿</div>
+
+
+<!-- ROCKS -->
+
+<div class="rock r1"></div>
+<div class="rock r2"></div>
+<div class="rock r3"></div>
+<div class="rock r4"></div>
+<div class="rock r5"></div>
+
+
+<!-- FLOWER PATCHES -->
+
+<div class="flowerPatch fp1">🌼🌸🌼</div>
+<div class="flowerPatch fp2">🌷🌼🌷</div>
+<div class="flowerPatch fp3">🌸🌼🌸</div>
+<div class="flowerPatch fp4">🌼🌷🌼</div>
+
+
+
+
+
+<!-- FIREFLIES -->
+
+<div class="firefly ff1"></div>
+<div class="firefly ff2"></div>
+<div class="firefly ff3"></div>
+<div class="firefly ff4"></div>
+<div class="firefly ff5"></div>
+
+
+
+
+        <!-- POND -->
+
+        <div class="pond"></div>
+
+
+        <!-- PATHS -->
+
+        <div class="path horizontal"></div>
+        <div class="path vertical"></div>
+
+
+        <!-- =================================================
+             HOUSE
+        ================================================== -->
+
+       <div class="house" id="house">
+
+    <img
+        src="assets/house.png"
+        alt="House"
+    >
+
+</div>
+
+
+
+        <!-- TREES -->
+
+        <div class="tree t1"></div>
+        <div class="tree t2"></div>
+        <div class="tree t3"></div>
+        <div class="tree t4"></div>
+        <div class="tree t5"></div>
+        <div class="tree t6"></div>
+        <div class="tree t7"></div>
+
+        <div class="tree t8"></div>
+<div class="tree t9"></div>
+<div class="tree t10"></div>
+<div class="tree t11"></div>
+<div class="tree t12"></div>
+<div class="tree t13"></div>
+<div class="tree t14"></div>
+<div class="tree t15"></div>
+
+
+
+        <!-- FLOWERS -->
+
+        <div
+            class="flower f1 collectible"
+            id="flower1"
+        >
+            🌷
+        </div>
+
+        <div
+            class="flower f2 collectible"
+            id="flower2"
+        >
+            🌸
+        </div>
+
+        <div
+            class="flower f3 collectible"
+            id="flower3"
+        >
+            🌼
+        </div>
+
+
+        <div class="flower f4">
+            🌷
+        </div>
+
+        <div class="flower f5">
+            🌸
+        </div>
+
+
+        <!-- =================================================
+             NPC
+        ================================================== -->
+
+        <div
+    id="npc"
+    style="
+        left:670px;
+        top:360px;
+    "
+>
+
+    <img
+        src="assets/npc.png"
+        alt="Little Guide"
+    >
+
+</div>
+
+
+        <!-- =================================================
+             PLAYER
+        ================================================== -->
+
+        <div
+            id="player"
+            style="
+                left:550px;
+                top:650px;
+            "
+        >
+
+            <img
+                id="playerSprite"
+                src="assets/girl-walk.png"
+                alt="Birthday Girl"
+            >
+
+        </div>
+
+
+        <!-- NPC INTERACTION -->
+
+        <div id="interaction">
+            [ E ] Talk
+        </div>
+
+
+        <!-- HOUSE INTERACTION -->
+
+        <div id="houseInteraction">
+            [ E ] Enter House
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================
+     NORMAL DIALOGUE
+========================================================= -->
+
+<div id="dialogue">
+
+    <div id="speaker">
+        Someone
+    </div>
+
+    <div id="dialogueText"></div>
+
+    <div id="continue">
+        SPACE / E to continue ♥
+    </div>
+
+</div>
+
+
+<!-- ========================================================
+     MEMORY
+========================================================= -->
+
+<div id="memory">
+
+    <div class="memory-card">
+
+        <div class="memory-icon">
+            📷💗
+        </div>
+
+        <h2>
+            A Little Memory
+        </h2>
+
+        <p>
+            There are probably a lot of things
+            you don't realize I remember.
+        </p>
+
+        <p>
+            Like those days back in high school...
+            You being in front of the camera,
+            me behind it, creating little pieces
+            of memories without knowing how
+            meaningful they would become.
+        </p>
+
+        <p>
+            Maybe that's where this little
+            adventure begins.
+        </p>
+
+        <button id="closeMemory">
+            Continue ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================
+     BLACK TRANSITION
+========================================================= -->
+
+<div id="transitionScreen"></div>
+
+
+<!-- ========================================================
+     BIRTHDAY SCENE
+========================================================= -->
+
+<div id="birthdayScene">
+
+
+    <div id="birthdayTitle">
+        Happy Birthday ♡
+    </div>
+
+
+    <!-- BALLOONS -->
+
+    <div class="balloon pink"></div>
+
+    <div class="balloon purple"></div>
+
+    <div class="balloon yellow"></div>
+
+    <div class="balloon blue"></div>
+
+
+    <!-- CONFETTI -->
+
+    <div id="confettiContainer"></div>
+
+
+    <!-- CHARACTERS -->
+
+    <div id="birthdayCharacters">
+
+
+        <!-- YOU -->
+
+        <div
+            class="birthdayCharacter"
+            id="meiCharacter"
+        >
+
+            <img
+                src="assets/mei.png"
+                alt="Mei"
+            >
+
+        </div>
+
+
+        <!-- HER -->
+
+        <div
+            class="birthdayCharacter"
+            id="herCharacter"
+        >
+
+            <img
+                src="assets/her.png"
+                alt="Birthday Girl"
+            >
+
+        </div>
+
+
+    </div>
+
+
+    <!-- GIFT -->
+
+    <div id="gift">
+        💌
+    </div>
+
+
+    <!-- BIRTHDAY DIALOGUE -->
+
+    <div id="birthdayDialogue">
+
+        <div id="birthdaySpeaker">
+            Mei 💗
+        </div>
+
+        <div id="birthdayText"></div>
+
+        <div id="birthdayContinue">
+            SPACE / E to continue ♥
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- ========================================================
+     LETTER
+========================================================= -->
+
+<div id="letterOverlay">
+
+
+    <div class="letter">
+
+        <h2>
+            A Letter For You ♡
+        </h2>
+
+
+        <p>
+            Happy birthday. 🌸
+        </p>
+
+
+        <p>
+            I know this little adventure isn't
+            exactly a real place, but I wanted
+            to make something that felt a little
+            more personal.
+        </p>
+
+
+        <p>
+            There are some people who become
+            memories before we even realize
+            how important they are.
+        </p>
+
+
+        <p>
+            And somehow, you became one of
+            those people for me.
+        </p>
+
+
+        <p>
+            So this little world, these flowers,
+            the memories, and this tiny birthday
+            surprise are all for you.
+        </p>
+
+
+        <p>
+            I hope this next chapter of your life
+            gives you plenty of reasons to smile,
+            plenty of beautiful memories,
+            and people who remind you how
+            special you are.
+        </p>
+
+
+        <p>
+            Happy birthday. 💗
+        </p>
+
+
+        <div class="letter-signature">
+            — Mei ♡
+        </div>
+
+
+        <button id="closeLetter">
+            Thank you ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   BASIC VARIABLES
+========================================================= */
+
+const startScreen =
+    document.getElementById("startScreen");
+
+const startButton =
+    document.getElementById("startButton");
+
+const game =
+    document.getElementById("game");
+
+const world =
+    document.getElementById("world");
+
+const player =
+    document.getElementById("player");
+
+const playerSprite =
+    document.getElementById("playerSprite");
+
+const npc =
+    document.getElementById("npc");
+
+const interaction =
+    document.getElementById("interaction");
+
+const houseInteraction =
+    document.getElementById("houseInteraction");
+
+const house =
+    document.getElementById("house");
+
+const flowerCounter =
+    document.getElementById("flowerCounter");
+
+const dialogue =
+    document.getElementById("dialogue");
+
+const speaker =
+    document.getElementById("speaker");
+
+const dialogueText =
+    document.getElementById("dialogueText");
+
+const memory =
+    document.getElementById("memory");
+
+const closeMemory =
+    document.getElementById("closeMemory");
+
+const transitionScreen =
+    document.getElementById("transitionScreen");
+
+const birthdayScene =
+    document.getElementById("birthdayScene");
+
+const birthdayDialogue =
+    document.getElementById("birthdayDialogue");
+
+const birthdaySpeaker =
+    document.getElementById("birthdaySpeaker");
+
+const birthdayText =
+    document.getElementById("birthdayText");
+
+const gift =
+    document.getElementById("gift");
+
+const letterOverlay =
+    document.getElementById("letterOverlay");
+
+const closeLetter =
+    document.getElementById("closeLetter");
+
+
+/* =========================================================
+   PLAYER
+========================================================= */
+
+let playerX = 550;
+let playerY = 550;
+
+const speed = 4;
+
+let keys = {};
+
+let direction = 0;
+
+let animationFrame = 0;
+
+let animationTimer = 0;
+
+
+/* =========================================================
+   GAME STATE
+========================================================= */
+
+let dialogueActive = false;
+
+let dialogueIndex = 0;
+
+let typing = false;
+
+let typeTimer = null;
+
+let memoryUnlocked = false;
+
+let flowersCollected = 0;
+
+let houseUnlocked = false;
+
+let birthdayStarted = false;
+
+
+/* =========================================================
+   FLOWER ELEMENTS
+========================================================= */
+
+const flower1 =
+    document.getElementById("flower1");
+
+const flower2 =
+    document.getElementById("flower2");
+
+const flower3 =
+    document.getElementById("flower3");
+
+
+/* =========================================================
+   OPENING DIALOGUE
+========================================================= */
+
+const dialogues = [
+
+    {
+        speaker: "You 🌸",
+        text: "Where am I...?"
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "This place feels... familiar."
+    },
+
+    {
+        speaker: "Little Guide 🌸",
+        text: "Oh! You're finally here."
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "Who are you?"
+    },
+
+    {
+        speaker: "Little Guide 🌸",
+        text: "I'm just here to show you the way."
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "The way to where?"
+    },
+
+    {
+        speaker: "Little Guide 🌸",
+        text: "That's something you'll have to discover."
+    },
+
+    {
+        speaker: "Little Guide 🌸",
+        text: "But first... I need you to collect three flowers."
+    },
+
+    {
+        speaker: "Little Guide 🌸",
+        text: "Find the 🌷, 🌸 and 🌼 scattered around the garden."
+    },
+
+    {
+        speaker: "Little Guide 🌸",
+        text: "Once you have all three, the house will open."
+    }
+
+];
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+startButton.addEventListener(
+    "click",
+    () => {
+
+        startScreen.style.display =
+            "none";
+
+        game.style.display =
+            "block";
+
+        flowerCounter.style.display =
+            "block";
+
+        /* Start adventure music */
+        startAdventureMusic();
+
+        centerCamera();
+
+        setTimeout(() => {
+
+            startDialogue();
+
+        }, 500);
+
+    }
+);
+
+
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    (e) => {
+
+        const key =
+            e.key.toLowerCase();
+
+        keys[key] = true;
+
+
+        /* Prevent page scrolling */
+
+        if (
+            key === "arrowup" ||
+            key === "arrowdown" ||
+            key === "arrowleft" ||
+            key === "arrowright" ||
+            key === " "
+        ) {
+
+            e.preventDefault();
+
+        }
+
+
+        /* E or SPACE */
+
+        if (
+            key === "e" ||
+            key === " "
+        ) {
+
+            if (birthdayStarted) {
+
+                nextBirthdayDialogue();
+
+                return;
+
+            }
+
+
+            if (dialogueActive) {
+
+                nextDialogue();
+
+                return;
+
+            }
+
+
+            if (isNearNPC()) {
+
+                startDialogue();
+
+                return;
+
+            }
+
+
+            if (isNearHouse()) {
+
+                if (houseUnlocked) {
+
+                    enterHouse();
+
+                } else {
+
+                    startSimpleMessage(
+                        "Little Guide 🌸",
+                        "The house is still locked... Collect all three flowers first! 🌷🌸🌼"
+                    );
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    (e) => {
+
+        keys[
+            e.key.toLowerCase()
+        ] = false;
+
+    }
+);
+
+
+/* =========================================================
+   GAME LOOP
+========================================================= */
+
+function gameLoop() {
+
+    updatePlayer();
+
+    centerCamera();
+
+    updateInteraction();
+
+    updateHouseInteraction();
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+gameLoop();
+
+
+/* =========================================================
+   PLAYER MOVEMENT
+========================================================= */
+
+function updatePlayer() {
+
+    if (dialogueActive) return;
+
+    if (birthdayStarted) return;
+
+    if (letterOverlay.style.display === "flex") {
+        return;
+    }
+
+    let dx = 0;
+
+    let dy = 0;
+
+
+    if (
+        keys["arrowup"] ||
+        keys["w"]
+    ) {
+
+        dy -= speed;
+
+        direction = 1;
+
+    }
+
+
+    if (
+        keys["arrowdown"] ||
+        keys["s"]
+    ) {
+
+        dy += speed;
+
+        direction = 0;
+
+    }
+
+
+    if (
+        keys["arrowleft"] ||
+        keys["a"]
+    ) {
+
+        dx -= speed;
+
+        direction = 2;
+
+    }
+
+
+    if (
+        keys["arrowright"] ||
+        keys["d"]
+    ) {
+
+        dx += speed;
+
+        direction = 3;
+
+    }
+
+
+    /* Diagonal movement */
+
+    if (
+        dx !== 0 &&
+        dy !== 0
+    ) {
+
+        dx *= .707;
+
+        dy *= .707;
+
+    }
+
+
+    let newX =
+        playerX + dx;
+
+    let newY =
+        playerY + dy;
+
+
+    /* World boundaries */
+
+    newX =
+        Math.max(
+            20,
+            Math.min(
+                1530,
+                newX
+            )
+        );
+
+    newY =
+        Math.max(
+            20,
+            Math.min(
+                930,
+                newY
+            )
+        );
+
+
+    playerX = newX;
+
+    playerY = newY;
+
+
+    player.style.left =
+        playerX + "px";
+
+    player.style.top =
+        playerY + "px";
+
+
+    /* Walking animation */
+
+    if (
+        dx !== 0 ||
+        dy !== 0
+    ) {
+
+        animationTimer++;
+
+        if (
+            animationTimer > 7
+        ) {
+
+            animationTimer = 0;
+
+            animationFrame++;
+
+            if (
+                animationFrame > 3
+            ) {
+
+                animationFrame = 0;
+
+            }
+
+        }
+
+    } else {
+
+        animationFrame = 0;
+
+    }
+
+
+    playerSprite.style.left =
+        `${-animationFrame * 72}px`;
+
+    playerSprite.style.top =
+        `${-direction * 72}px`;
+
+
+    checkFlowerCollection();
+
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+function centerCamera() {
+
+    const screenWidth =
+        window.innerWidth;
+
+    const screenHeight =
+        window.innerHeight;
+
+
+    let cameraX =
+        screenWidth / 2 -
+        playerX -
+        23;
+
+    let cameraY =
+        screenHeight / 2 -
+        playerY -
+        31;
+
+
+    const minX =
+        screenWidth - 1600;
+
+    const minY =
+        screenHeight - 1000;
+
+
+    cameraX =
+        Math.min(
+            0,
+            Math.max(
+                minX,
+                cameraX
+            )
+        );
+
+    cameraY =
+        Math.min(
+            0,
+            Math.max(
+                minY,
+                cameraY
+            )
+        );
+
+
+    world.style.left =
+        `calc(50% + ${cameraX}px)`;
+
+    world.style.top =
+        `calc(50% + ${cameraY}px)`;
+
+}
+
+
+/* =========================================================
+   NPC DISTANCE
+========================================================= */
+
+function isNearNPC() {
+
+    const npcX = 690;
+
+    const npcY = 420;
+
+
+    const distance =
+        Math.sqrt(
+            Math.pow(
+                playerX - npcX,
+                2
+            ) +
+            Math.pow(
+                playerY - npcY,
+                2
+            )
+        );
+
+
+    return distance < 100;
+}
+
+
+/* =========================================================
+   HOUSE DISTANCE
+========================================================= */
+
+function isNearHouse() {
+
+    const houseX = 1290;
+
+    const houseY = 220;
+
+
+    const distance =
+        Math.sqrt(
+            Math.pow(
+                playerX - houseX,
+                2
+            ) +
+            Math.pow(
+                playerY - houseY,
+                2
+            )
+        );
+
+
+    return distance < 140;
+
+}
+
+
+/* =========================================================
+   NPC INTERACTION
+========================================================= */
+
+function updateInteraction() {
+
+    if (
+        isNearNPC() &&
+        !dialogueActive
+    ) {
+
+        interaction.style.display =
+            "block";
+
+        interaction.style.left =
+            "670px";
+
+        interaction.style.top =
+            "380px";
+
+    } else {
+
+        interaction.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =========================================================
+   HOUSE INTERACTION
+========================================================= */
+
+function updateHouseInteraction() {
+
+    if (
+        isNearHouse() &&
+        !dialogueActive &&
+        !birthdayStarted
+    ) {
+
+        houseInteraction.style.display =
+            "block";
+
+        houseInteraction.style.left =
+            "1250px";
+
+        houseInteraction.style.top =
+            "250px";
+
+        if (houseUnlocked) {
+
+            houseInteraction.textContent =
+                "[ E ] Enter House";
+
+        } else {
+
+            houseInteraction.textContent =
+                "Collect all 3 flowers 🌷🌸🌼";
+
+        }
+
+    } else {
+
+        houseInteraction.style.display =
+            "none";
+
+    }
+
+}
+
+
+/* =========================================================
+   DIALOGUE
+========================================================= */
+
+function startDialogue() {
+
+    dialogueActive = true;
+
+    dialogueIndex = 0;
+
+    dialogue.style.display =
+        "block";
+
+    showDialogue();
+
+}
+
+
+function showDialogue() {
+
+    clearInterval(typeTimer);
+
+    speaker.textContent =
+        dialogues[
+            dialogueIndex
+        ].speaker;
+
+    const text =
+        dialogues[
+            dialogueIndex
+        ].text;
+
+
+    dialogueText.textContent =
+        "";
+
+    typing = true;
+
+    let i = 0;
+
+
+    typeTimer =
+        setInterval(
+            () => {
+
+                dialogueText.textContent +=
+                    text.charAt(i);
+
+                i++;
+
+
+                if (
+                    i >= text.length
+                ) {
+
+                    clearInterval(
+                        typeTimer
+                    );
+
+                    typing = false;
+
+                }
+
+            },
+            28
+        );
+
+}
+
+
+function nextDialogue() {
+
+    if (typing) {
+
+        clearInterval(
+            typeTimer
+        );
+
+        dialogueText.textContent =
+            dialogues[
+                dialogueIndex
+            ].text;
+
+        typing = false;
+
+        return;
+
+    }
+
+
+    dialogueIndex++;
+
+
+    if (
+        dialogueIndex >=
+        dialogues.length
+    ) {
+
+        dialogue.style.display =
+            "none";
+
+        dialogueActive = false;
+
+        return;
+
+    }
+
+
+    showDialogue();
+
+}
+
+
+/* =========================================================
+   SIMPLE MESSAGE
+========================================================= */
+
+function startSimpleMessage(
+    title,
+    text
+) {
+
+    dialogueActive = true;
+
+    speaker.textContent =
+        title;
+
+    dialogueText.textContent =
+        text;
+
+    dialogue.style.display =
+        "block";
+
+}
+
+
+/* =========================================================
+   FLOWER COLLECTION
+========================================================= */
+
+function checkFlowerCollection() {
+
+    const flowers = [
+
+        {
+            element: flower1,
+            x: 400,
+            y: 400
+        },
+
+        {
+            element: flower2,
+            x: 530,
+            y: 600
+        },
+
+        {
+            element: flower3,
+            x: 1030,
+            y: 330
+        }
+
+    ];
+
+
+    flowers.forEach(
+        flower => {
+
+            if (
+                flower.element.style.display ===
+                "none"
+            ) {
+                return;
+            }
+
+
+            const distance =
+                Math.sqrt(
+                    Math.pow(
+                        playerX - flower.x,
+                        2
+                    ) +
+                    Math.pow(
+                        playerY - flower.y,
+                        2
+                    )
+                );
+
+
+            if (
+                distance < 55
+            ) {
+
+                flower.element.style.display =
+                    "none";
+
+                flowersCollected++;
+
+                updateFlowerCounter();
+
+
+                if (
+                    flowersCollected === 3
+                ) {
+
+                    houseUnlocked =
+                        true;
+
+                    setTimeout(
+                        () => {
+
+                            startSimpleMessage(
+                                "Little Guide 🌸",
+                                "You found all three flowers! 🌷🌸🌼 The house is ready for you now..."
+                            );
+
+                        },
+                        300
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+function updateFlowerCounter() {
+
+    flowerCounter.textContent =
+        `🌷 Flowers: ${flowersCollected} / 3`;
+
+}
+
+
+/* =========================================================
+   MEMORY
+========================================================= */
+
+function checkMemory() {
+
+    if (memoryUnlocked) {
+        return;
+    }
+
+
+    const dx =
+        playerX - 400;
+
+    const dy =
+        playerY - 400;
+
+
+    const distance =
+        Math.sqrt(
+            dx * dx +
+            dy * dy
+        );
+
+
+    if (
+        distance < 55
+    ) {
+
+        memoryUnlocked = true;
+
+        memory.style.display =
+            "flex";
+
+    }
+
+}
+
+
+setInterval(
+    checkMemory,
+    100
+);
+
+
+/* =========================================================
+   CLOSE MEMORY
+========================================================= */
+
+closeMemory.addEventListener(
+    "click",
+    () => {
+
+        memory.style.display =
+            "none";
+
+    }
+);
+
+
+/* =========================================================
+   ENTER HOUSE
+========================================================= */
+
+function enterHouse() {
+
+    if (birthdayStarted) {
+        return;
+    }
+
+    if (!houseUnlocked) {
+        return;
+    }
+
+
+    birthdayStarted = true;
+
+    /* Stop adventure music */
+stopAdventureMusic();
+
+
+
+    /* Hide game UI */
+
+    dialogue.style.display =
+        "none";
+
+    interaction.style.display =
+        "none";
+
+    houseInteraction.style.display =
+        "none";
+
+    flowerCounter.style.display =
+        "none";
+
+
+    /*
+       Fade to black
+    */
+
+    transitionScreen.style.display =
+        "block";
+
+
+    setTimeout(
+        () => {
+
+            transitionScreen.style.opacity =
+                "1";
+
+        },
+        20
+    );
+
+
+    /*
+       After fade,
+       show birthday scene
+    */
+
+    setTimeout(
+        () => {
+
+            game.style.display =
+                "none";
+
+            birthdayScene.style.display =
+                "block";
+
+            createConfetti();
+
+            startBirthdayMusic();
+
+
+            transitionScreen.style.opacity =
+                "0";
+
+
+            setTimeout(
+                () => {
+
+                    transitionScreen.style.display =
+                        "none";
+
+                    startBirthdayDialogue();
+
+                },
+                1200
+            );
+
+        },
+        1400
+    );
+
+}
+
+
+/* =========================================================
+   BIRTHDAY MUSIC
+========================================================= */
+
+/* =========================================================
+   ADVENTURE MUSIC
+========================================================= */
+
+let adventureMusic = null;
+
+function startAdventureMusic() {
+
+    adventureMusic =
+        new Audio("assets/adventure-music.mp3");
+
+    adventureMusic.loop = true;
+    adventureMusic.volume = 0.5;
+
+    adventureMusic.play().catch(error => {
+
+        console.log(
+            "Adventure music could not play:",
+            error
+        );
+
+    });
+
+}
+
+
+function stopAdventureMusic() {
+
+    if (adventureMusic) {
+
+        adventureMusic.pause();
+
+        adventureMusic.currentTime = 0;
+
+    }
+
+}
+
+
+let birthdayMusic = null;
+
+
+function startBirthdayMusic() {
+
+    birthdayMusic =
+        new Audio(
+            "assets/happy-birthday.mp3"
+        );
+
+    birthdayMusic.loop =
+        true;
+
+    birthdayMusic.volume =
+        0.65;
+
+
+    /*
+       The music is started because
+       the user already clicked START earlier.
+    */
+
+    birthdayMusic.play()
+        .catch(
+            error => {
+
+                console.log(
+                    "Music could not autoplay:",
+                    error
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+function createConfetti() {
+
+    const container =
+        document.getElementById(
+            "confettiContainer"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    const colors = [
+
+        "#ff78ae",
+        "#ffd85e",
+        "#9ee7ff",
+        "#b995e8",
+        "#7de39d",
+        "#ffffff",
+        "#ff9d7a"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 100;
+        i++
+    ) {
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.style.left =
+            Math.random() * 100 + "%";
+
+
+        piece.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+
+        piece.style.animationDuration =
+            (3 + Math.random() * 5) +
+            "s";
+
+
+        piece.style.animationDelay =
+            (-Math.random() * 5) +
+            "s";
+
+
+        piece.style.width =
+            (6 + Math.random() * 8) +
+            "px";
+
+
+        piece.style.height =
+            (10 + Math.random() * 15) +
+            "px";
+
+
+        piece.style.transform =
+            `rotate(${Math.random() * 360}deg)`;
+
+
+        container.appendChild(
+            piece
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   BIRTHDAY DIALOGUE
+========================================================= */
+
+const birthdayDialogues = [
+
+    {
+        speaker: "Mei 💗",
+        text: "You made it."
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "Wait... where are we?"
+    },
+
+    {
+        speaker: "Mei 💗",
+        text: "Somewhere a little special."
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "What's all this?"
+    },
+
+    {
+        speaker: "Mei 💗",
+        text: "Well..."
+    },
+
+    {
+        speaker: "Mei 💗",
+        text: "Happy birthday. ♡"
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "..."
+    },
+
+    {
+        speaker: "You 🌸",
+        text: "You made all of this?"
+    },
+
+    {
+        speaker: "Mei 💗",
+        text: "Maybe."
+    },
+
+    {
+        speaker: "Mei 💗",
+        text: "But there's one more thing I wanted to give you."
+    }
+
+];
+
+
+let birthdayDialogueIndex = 0;
+
+let birthdayTyping = false;
+
+let birthdayTypeTimer = null;
+
+
+function startBirthdayDialogue() {
+
+    birthdayDialogueIndex =
+        0;
+
+    birthdayDialogue.style.display =
+        "block";
+
+    showBirthdayDialogue();
+
+}
+
+
+function showBirthdayDialogue() {
+
+    clearInterval(
+        birthdayTypeTimer
+    );
+
+
+    const current =
+        birthdayDialogues[
+            birthdayDialogueIndex
+        ];
+
+
+    birthdaySpeaker.textContent =
+        current.speaker;
+
+
+    birthdayText.textContent =
+        "";
+
+
+    birthdayTyping = true;
+
+
+    let i = 0;
+
+
+    birthdayTypeTimer =
+        setInterval(
+            () => {
+
+                birthdayText.textContent +=
+                    current.text.charAt(i);
+
+                i++;
+
+
+                if (
+                    i >=
+                    current.text.length
+                ) {
+
+                    clearInterval(
+                        birthdayTypeTimer
+                    );
+
+                    birthdayTyping =
+                        false;
+
+                }
+
+            },
+            30
+        );
+
+}
+
+
+function nextBirthdayDialogue() {
+
+    if (birthdayTyping) {
+
+        clearInterval(
+            birthdayTypeTimer
+        );
+
+
+        birthdayText.textContent =
+            birthdayDialogues[
+                birthdayDialogueIndex
+            ].text;
+
+
+        birthdayTyping =
+            false;
+
+        return;
+
+    }
+
+
+    birthdayDialogueIndex++;
+
+
+    /*
+       Last line:
+       show gift
+    */
+
+    if (
+        birthdayDialogueIndex >=
+        birthdayDialogues.length
+    ) {
+
+        birthdayDialogue.style.display =
+            "none";
+
+
+        showGift();
+
+
+        return;
+
+    }
+
+
+    showBirthdayDialogue();
+
+}
+
+
+/* =========================================================
+   SHOW GIFT
+========================================================= */
+
+function showGift() {
+
+    gift.style.display =
+        "block";
+
+
+    setTimeout(
+        () => {
+
+            showGiftDialogue();
+
+        },
+        800
+    );
+
+}
+
+
+function showGiftDialogue() {
+
+    birthdayDialogue.style.display =
+        "block";
+
+
+    birthdaySpeaker.textContent =
+        "Mei 💗";
+
+
+    birthdayText.textContent =
+        "This is for you. I hope you'll keep it. ♡";
+
+
+    birthdayTyping =
+        false;
+
+
+    /*
+       Next SPACE / E opens letter.
+    */
+
+    birthdayDialogue.dataset.giftReady =
+        "true";
+
+}
+
+
+/* =========================================================
+   OVERRIDE BIRTHDAY NEXT FOR LETTER
+========================================================= */
+
+const originalBirthdayNext =
+    nextBirthdayDialogue;
+
+
+/*
+   We replace it with a version
+   that knows when the gift is ready.
+*/
+
+function nextBirthdayDialogueFixed() {
+
+    if (
+        birthdayDialogue.dataset.giftReady ===
+        "true"
+    ) {
+
+        birthdayDialogue.style.display =
+            "none";
+
+        gift.style.display =
+            "none";
+
+        openLetter();
+
+        return;
+
+    }
+
+
+    originalBirthdayNext();
+
+}
+
+
+/*
+   Use the fixed version
+*/
+
+document.addEventListener(
+    "keydown",
+    (e) => {
+
+        const key =
+            e.key.toLowerCase();
+
+
+        if (
+            birthdayStarted &&
+            (
+                key === "e" ||
+                key === " "
+            )
+        ) {
+
+            e.preventDefault();
+
+            nextBirthdayDialogueFixed();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   OPEN LETTER
+========================================================= */
+
+function openLetter() {
+
+    letterOverlay.style.display =
+        "flex";
+
+}
+
+
+closeLetter.addEventListener(
+    "click",
+    () => {
+
+        letterOverlay.style.display =
+            "none";
+
+    }
+);
+
+
+/* =========================================================
+   RESIZE
+========================================================= */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        centerCamera();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
